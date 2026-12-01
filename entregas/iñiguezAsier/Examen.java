@@ -32,6 +32,45 @@ public class Examen {
                 }
                 System.out.println();
             }
-        }
 
-            
+            String accion = entrada.nextLine().toLowerCase();
+            switch (accion) {
+                case "w":
+                    if (filaCursor > 0) filaCursor--;
+                    break;
+                case "s":
+                    if (filaCursor < filas - 1) filaCursor++;
+                    break;
+                case "a":
+                    if (columnaCursor > 0) columnaCursor--;
+                    break;
+                case "d":
+                    if (columnaCursor < columnas - 1) columnaCursor++;
+                    break;
+                case "1":
+                    tablero[filaCursor][columnaCursor] = mosaicos[1];
+                    break;
+                case "2":
+                    tablero[filaCursor][columnaCursor] = mosaicos[2];
+                    break;
+                case "3":
+                    tablero[filaCursor][columnaCursor] = mosaicos[3];
+                    break;
+                case "q":
+                    continuar = false;
+                    break;
+                default:
+                    System.out.println("Acción no válida. Pulsa Intro para continuar.");
+                    entrada.nextLine();
+            }
+        }
+        entrada.close();
+
+    }
+
+    static void limpiarPantalla() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+        
+    }
+}
